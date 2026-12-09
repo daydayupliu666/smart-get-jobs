@@ -1,0 +1,428 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Shadcn Semantic Tokens */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 94%;
+    --card: 220 9% 5%;
+    --card-foreground: 0 0% 94%;
+    --popover: 220 9% 7%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 210 10% 10%;
+    --secondary-foreground: 0 0% 94%;
+    --muted: 210 10% 9%;
+    --muted-foreground: 195 3% 64%;
+    --accent: 210 10% 12%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 205 12% 15%;
+    --input: 205 12% 17%;
+    --ring: 0 0% 82%;
+    --radius: 0.75rem;
+
+    /* REA Palette (WCAG >= 4.5:1 verified pairs) */
+    --color-black: #000000;
+    --color-off-white: #f0f1fa;
+    --color-white: #ffffff;
+    --color-dark-white: #e4e6ef;
+    --color-grey-blue: #2b2e3a;
+    --color-ink-muted: #8c9296;
+    --focus-ring-color: #ffffff;
+
+    /* Per-route Chameleon Slots (overridden dynamically per route via route-schema.ts) */
+    --route-accent: #f0f0f0;
+    --route-accent-soft: rgba(255, 255, 255, 0.08);
+    --route-accent-border: rgba(255, 255, 255, 0.22);
+    --project-details-highlight: #f0f0f0;
+    --project-details-btn-bg: rgba(255, 255, 255, 0.1);
+    --project-details-btn-text: #ffffff;
+    --project-details-btn-bg-hover: #f0f1fa;
+    --project-details-btn-text-hover: #000000;
+
+    /* REA Typography Scale with CJK Compensation */
+    --font-sans: "Inter", "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+    --font-editorial: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Georgia", "Times New Roman", serif;
+    --font-mono: "IBMPlexMono", "Commit Mono", "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --text-display-xl: clamp(3rem, 5.6vw, 5.25rem);
+    --text-section-h2: clamp(2rem, 3.6vw, 3.35rem);
+    --text-meta-mono: clamp(0.6875rem, 0.78vw, 0.8125rem);
+
+    /* REA 12-Column Fluid Viewport Grid */
+    --base-padding-x: max(5vw, 40px);
+    --base-padding-y: clamp(28px, 3.6vw, 48px);
+    --grid-columns: 12;
+    --grid-gap: 2vw;
+    --grid-space: calc((100% - (var(--grid-columns) - 1) * var(--grid-gap)) / var(--grid-columns));
+
+    /* Radii & 4-Curve Motion Vocabulary */
+    --global-border-radius: 20px;
+    --radius-card: 18px;
+    --radius-pill: 6.25em;
+    --ease-kinetic: cubic-bezier(0.4, 0, 0.1, 1);
+    --ease-snappy: cubic-bezier(0.35, 0, 0, 1);
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-loop: cubic-bezier(0.1, 0, 0.1, 1);
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 94%;
+    --card: 220 9% 5%;
+    --card-foreground: 0 0% 94%;
+    --popover: 220 9% 7%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 210 10% 10%;
+    --secondary-foreground: 0 0% 94%;
+    --muted: 210 10% 9%;
+    --muted-foreground: 195 3% 64%;
+    --accent: 210 10% 12%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 205 12% 15%;
+    --input: 205 12% 17%;
+    --ring: 0 0% 82%;
+  }
+}
+
+/* REA Ultrawide >= 21/9 scale convergence protection */
+@media (min-aspect-ratio: 21/9) {
+  :root {
+    --base-padding-x: max(7vw, 72px);
+    --text-display-xl: clamp(3rem, 3.9vw, 4.75rem);
+    --text-section-h2: clamp(2rem, 2.5vw, 3rem);
+    --text-meta-mono: clamp(0.6875rem, 0.58vw, 0.75rem);
+  }
+}
+
+/* REA Mobile <= 812px: 12 columns -> 6 columns */
+@media (max-width: 812px) {
+  :root {
+    --grid-columns: 6;
+    --grid-gap: 4vw;
+    --base-padding-x: 20px;
+    --base-padding-y: 24px;
+    --global-border-radius: 14px;
+    --text-display-xl: clamp(2.5rem, 11vw, 3.25rem);
+    --text-section-h2: clamp(1.75rem, 7.5vw, 2.25rem);
+    --text-meta-mono: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --base-padding-x: 16px;
+    --base-padding-y: 18px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-black text-[#f0f0f0] selection:bg-white/20 selection:text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+
+  /* REA Redline #2: High-contrast keyboard focus ring (never bare outline: 0) */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 3px;
+  }
+}
+
+/* REA Fluid Viewport Container & 12/6-Column Grid */
+.rea-container {
+  width: 100%;
+  padding-inline: var(--base-padding-x);
+}
+
+.rea-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: clamp(24px, 3vw, 40px);
+}
+
+/* Resend Editorial Serif with REA CJK Line-Height & Tracking Compensation */
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* REA Dual-Font Collision: Uppercase Monospace Technical Coordinate Label */
+.rea-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta-mono);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Resend exact .effect-font-gradient */
+.hero-headline {
+  background: linear-gradient(to bottom right, #ffffff 34%, rgba(255, 255, 255, 0.58));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Resend Dual-Layer Hero Backdrop: Diagonal Light Beam + Angled Floor Crease */
+.resend-hero-beam {
+  background:
+    radial-gradient(48% 46% at 88% 10%, rgba(255, 255, 255, 0.095) 0%, transparent 66%),
+    linear-gradient(
+      146deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(255, 255, 255, 0.052) 50%,
+      rgba(255, 255, 255, 0.022) 55%,
+      transparent 66%,
+      transparent 100%
+    );
+  mask-image: linear-gradient(to top, transparent 8%, black 26%);
+  -webkit-mask-image: linear-gradient(to top, transparent 8%, black 26%);
+}
+
+.resend-hero-floor {
+  background:
+    linear-gradient(
+      194deg,
+      transparent 0%,
+      transparent 54%,
+      rgba(255, 255, 255, 0.042) 60.5%,
+      rgba(255, 255, 255, 0.015) 62%,
+      rgba(255, 255, 255, 0.032) 72%,
+      rgba(255, 255, 255, 0.008) 76%,
+      transparent 88%
+    );
+  mask-image: linear-gradient(to top, transparent 10%, black 28%);
+  -webkit-mask-image: linear-gradient(to top, transparent 10%, black 28%);
+}
+
+/* Resend signature curved top-arc chapter divider */
+.resend-arc-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-top-left-radius: var(--global-border-radius);
+  border-top-right-radius: var(--global-border-radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.024) 0%, rgba(0, 0, 0, 0) 240px);
+}
+
+/* Resend × REA Tonal Obsidian Architectural Band (cohesive dark differentiation without blinding flash) */
+.rea-obsidian-band {
+  background:
+    radial-gradient(60% 100% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 72%),
+    linear-gradient(180deg, #0a0b0e 0%, #050608 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Resend pure #000 fading surface card */
+.obsidian-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(0, 0, 0, 0.94) 48%, #000000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* REA Kinetic Displacement Pill + Resend Smoked-Glass Surface */
+.resend-btn-primary {
+  color: var(--project-details-btn-text);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  background:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+    linear-gradient(104deg, rgba(253, 253, 253, 0.06) 5%, rgba(240, 240, 228, 0.13) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Kinetic displacement parts (GPU-only transform + opacity) */
+.rea-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--route-accent);
+  transition: transform 0.28s var(--ease-kinetic), opacity 0.22s var(--ease-kinetic);
+}
+
+.rea-pill-label {
+  transition: transform 0.28s var(--ease-kinetic);
+}
+
+.rea-pill-arrow {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: transform 0.28s var(--ease-kinetic), opacity 0.24s var(--ease-kinetic);
+}
+
+/* REA Rule #5: Strict @media (hover: hover) guard to prevent touch sticky hover */
+@media (hover: hover) {
+  .resend-btn-primary:hover:not(:disabled) {
+    color: var(--project-details-btn-text-hover);
+    border-color: var(--project-details-btn-bg-hover);
+    background: var(--project-details-btn-bg-hover);
+    box-shadow:
+      0 0 4px rgba(255, 255, 255, 0.1),
+      0 2px 18px rgba(255, 255, 255, 0.2),
+      0 4px 32px rgba(255, 255, 255, 0.26);
+  }
+
+  .rea-kinetic-pill:hover:not(:disabled) .rea-pill-dot {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  .rea-kinetic-pill:hover:not(:disabled) .rea-pill-label {
+    transform: translateX(-6px);
+  }
+
+  .rea-kinetic-pill:hover:not(:disabled) .rea-pill-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Subtle pointer-tracking monochrome specular border highlight */
+.spotlight-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-snappy);
+  background: radial-gradient(
+    260px circle at var(--spot-x, -300px) var(--spot-y, -300px),
+    rgba(255, 255, 255, 0.36),
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+@media (hover: hover) {
+  .spotlight-panel:hover::after {
+    opacity: 1;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.live-dot {
+  position: relative;
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* REA Redline #3: Complete global reduced-motion downgrade */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .live-dot::after {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #090a0c inset !important;
+  -webkit-text-fill-color: #f0f0f0 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
